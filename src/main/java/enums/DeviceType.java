@@ -4,7 +4,7 @@ public enum DeviceType {
     LAPTOP("Laptop"),
     TABLET("Tablet"),
     SMARTPHONE("Smartphone"),
-    DESKTOP("Decktop");
+    DESKTOP("Desktop");
 
     private final String value;
 

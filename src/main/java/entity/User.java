@@ -43,8 +43,7 @@ public class User {
     @OneToMany(mappedBy = "user")
     private List<Card> cards = new ArrayList<>();
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "user_id")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Device> devices = new ArrayList<>();
 
     public User() {
@@ -89,11 +88,10 @@ public class User {
         if (this == obj) {
             return true;
         }
-        if ((obj == null) || !(obj instanceof User)) {
+        if (!(obj instanceof User user)) {
             return false;
         }
-        User user = (User) obj;
-        return user.id.equals(id);
+        return id != null && id.equals(user.id);
     }
 
     @Override

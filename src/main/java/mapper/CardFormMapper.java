@@ -52,7 +52,6 @@ public class CardFormMapper {
         Card card = createTypedCard(form);
         card.setId(id);
         fillCommonProperties(card, form);
-        card.setCreatedAt(LocalDateTime.now());
         fillUser(card, form.getUserId());
         return card;
     }

@@ -45,11 +45,10 @@ public abstract class Card {
         if (this == obj) {
             return true;
         }
-        if ((obj == null) || !(obj instanceof Card)) {
+        if (!(obj instanceof Card card)) {
             return false;
         }
-        Card card = (Card) obj;
-        return card.id.equals(id);
+        return id != null && id.equals(card.id);
     }
 
     @Override

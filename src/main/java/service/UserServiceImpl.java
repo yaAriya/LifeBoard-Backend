@@ -57,14 +57,15 @@ public class UserServiceImpl implements UserService {
     @Override
     public User read(Long id) throws UserServiceException {
         try {
-            if (userDao.read(id) == null) {
-                throw new NotFoundException();
-            }
             if (id == null || id <= 0) {
                 throw new IllegalArgumentException();
             }
-            return userDao.read(id);
-        } catch (NotFoundException | IllegalArgumentException e) {
+            User user = userDao.read(id);
+            if (user == null) {
+                throw new NotFoundException();
+            }
+            return user;
+        } catch (HibernateException | NotFoundException | IllegalArgumentException e) {
             throw new UserServiceException(e);
         }
     }
@@ -72,16 +73,16 @@ public class UserServiceImpl implements UserService {
     @Transactional
     @Override
     public void update(User user) throws UserServiceException {
+        if (user == null) {
+            throw new UserServiceException(new InvalidEntityException());
+        }
         try {
-            List<User> users = readAll();
-            if (!users.contains(user)) {
-                throw new NotFoundException();
-            }
+            read(user.getId());
             if (!validator.validate(user)) {
                 throw new InvalidEntityException();
             }
             userDao.update(user);
-        } catch (HibernateException | NotFoundException | InvalidEntityException e) {
+        } catch (HibernateException | InvalidEntityException e) {
             throw new UserServiceException(e);
         }
     }
@@ -89,16 +90,13 @@ public class UserServiceImpl implements UserService {
     @Transactional
     @Override
     public void delete(Long id) throws UserServiceException {
+        User user = read(id);
         try {
-            User user = read(id);
-            if (user == null) {
-                throw new NotFoundException();
-            }
             if (!validator.validate(user)) {
                 throw new InvalidEntityException();
             }
             userDao.delete(user);
-        } catch (HibernateException | NotFoundException | InvalidEntityException e) {
+        } catch (HibernateException | InvalidEntityException e) {
             throw new UserServiceException(e);
         }
     }

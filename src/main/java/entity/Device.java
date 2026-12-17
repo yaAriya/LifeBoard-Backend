@@ -49,16 +49,15 @@ public class Device {
         if (this == obj) {
             return true;
         }
-        if ((obj == null) || !(obj instanceof Device)) {
+        if (!(obj instanceof Device device)) {
             return false;
         }
-        Device device = (Device) obj;
-        return device.id.equals(id);
+        return id != null && id.equals(device.id);
     }
 
     @Override
     public String toString() {
-        return name + "," + name + "," + type + "," + status + "," + lastActive + "," + user;
+        return id + "," + name + "," + type + "," + status + "," + lastActive + "," + user;
     }
 
     public Long getId() {

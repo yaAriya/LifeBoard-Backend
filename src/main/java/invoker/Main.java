@@ -8,9 +8,10 @@ import service.CardService;
 import service.UserService;
 
 public class Main {
-    static void main() throws UserServiceException, CardServiceException {
-        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(RootConfig.class);
-        UserService userService = context.getBean(UserService.class);
-        CardService cardService = context.getBean(CardService.class);
+    public static void main(String[] args) throws UserServiceException, CardServiceException {
+        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(RootConfig.class)) {
+            UserService userService = context.getBean(UserService.class);
+            CardService cardService = context.getBean(CardService.class);
+        }
     }
 }

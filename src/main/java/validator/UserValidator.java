@@ -65,14 +65,15 @@ public class UserValidator implements Validator<User> {
     }
 
     private boolean validateDevices(List<Device> devices) {
-        if (devices == null) {
-            return false;
-        } else if (devices.size() > 10) {
+        if (devices == null || devices.isEmpty()) {
+            return true;
+        }
+        if (devices.size() > 10) {
             return false;
         }
         Set<Long> set = new HashSet<>();
         for (Device d : devices) {
-            if (d == null || d.getId()<=0) {
+            if (d == null || d.getId() == null || d.getId() <= 0) {
                 return false;
             }
             if (!set.add(d.getId())) {

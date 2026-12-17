@@ -4,6 +4,7 @@ import enums.CardCategory;
 import enums.CardType;
 import enums.CompletionCardStatus;
 import enums.ProgressCardStatus;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
 
@@ -15,6 +16,7 @@ public class CardForm {
 
     private CompletionCardStatus todoStatus;
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime deadline;
     private ProgressCardStatus taskStatus;
 

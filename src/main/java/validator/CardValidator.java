@@ -24,8 +24,7 @@ public class CardValidator implements Validator<Card> {
         return validateId(card.getId())
                 && validateName(card.getName())
                 && validateContent(card.getContent())
-                && validateTypedProperties(card)
-                && validateCreatedAtTime(card.getCreatedAt());
+                && validateTypedProperties(card);
     }
 
     private boolean registerValidateId(Long id) {

@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import validator.CardValidator;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -33,14 +32,7 @@ public class CardServiceImpl implements CardService {
     @Override
     public List<Card> readAll() throws CardServiceException {
         try {
-            List<Card> result = new ArrayList<>();
-            List<Card> cards = cardDao.readAll();
-            for (Card card : cards) {
-                if (!result.contains(card)) {
-                    result.add(card);
-                }
-            }
-            return result;
+            return cardDao.readAll();
         } catch (HibernateException e) {
             throw new CardServiceException(e);
         }
@@ -50,14 +42,12 @@ public class CardServiceImpl implements CardService {
     @Override
     public List<Card> readAllUserCards(Long id) throws CardServiceException {
         try {
-            if (userService.read(id) == null) {
-                throw new NotFoundException();
-            }
             if (id == null || id <= 0) {
                 throw new IllegalArgumentException();
             }
+            userService.read(id);
             return cardDao.readAllUserCards(id);
-        } catch (HibernateException | NotFoundException | IllegalArgumentException | UserServiceException e) {
+        } catch (HibernateException | IllegalArgumentException | UserServiceException e) {
             throw new CardServiceException(e);
         }
     }
@@ -79,13 +69,14 @@ public class CardServiceImpl implements CardService {
     @Override
     public Card read(Long id) throws CardServiceException {
         try {
-            if (cardDao.read(id) == null) {
-                throw new NotFoundException();
-            }
             if (id == null || id <= 0) {
                 throw new IllegalArgumentException();
             }
-            return cardDao.read(id);
+            Card card = cardDao.read(id);
+            if (card == null) {
+                throw new NotFoundException();
+            }
+            return card;
         } catch (HibernateException | NotFoundException | IllegalArgumentException e) {
             throw new CardServiceException(e);
         }
@@ -115,16 +106,13 @@ public class CardServiceImpl implements CardService {
     @Transactional
     @Override
     public void delete(Long id) throws CardServiceException {
+        Card card = read(id);
         try {
-            Card card = read(id);
-            if (card == null) {
-                throw new NotFoundException();
-            }
             if (!validator.validate(card)) {
                 throw new InvalidEntityException();
             }
             cardDao.delete(card);
-        } catch (HibernateException | NotFoundException | InvalidEntityException e) {
+        } catch (HibernateException | InvalidEntityException e) {
             throw new CardServiceException(e);
         }
     }
